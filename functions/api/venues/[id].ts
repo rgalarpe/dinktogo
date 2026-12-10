@@ -3,15 +3,17 @@ import { assertPagesEnv, type PagesEnv } from '../../_lib/env';
 import { ensureJsonArray, errorResponse, jsonResponse } from '../../_lib/http';
 import { OrdsError, ordsRequest } from '../../_lib/ords';
 
+const VENUE_PARAM_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i;
+
 export const onRequestGet: PagesFunction<PagesEnv> = async (context) => {
   const env = assertPagesEnv(context.env);
-  const id = Number(context.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
-    return errorResponse(400, 'INVALID_VENUE_ID', 'Venue ID must be a positive integer.');
+  const rawParam = String(context.params.id ?? '').trim();
+  if (!rawParam || rawParam.length > 220 || !VENUE_PARAM_RE.test(rawParam)) {
+    return errorResponse(400, 'INVALID_VENUE_ID', 'Invalid venue identifier.');
   }
 
   try {
-    const { data } = await ordsRequest<VenueDetail>(env, `venues/${id}`, {
+    const { data } = await ordsRequest<VenueDetail>(env, `venues/${encodeURIComponent(rawParam)}`, {
       method: 'GET',
       idempotent: true,
     });

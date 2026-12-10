@@ -74,7 +74,7 @@ export function VenueDetailPage() {
       }
       setError(null);
       try {
-        const venueData = await apiFetch<VenueDetail>(`/api/venues/${id}`, {
+        const venueData = await apiFetch<VenueDetail>(`/api/venues/${encodeURIComponent(id)}`, {
           method: 'GET',
           signal,
           onWakingDb: () => setWakingDb(true),

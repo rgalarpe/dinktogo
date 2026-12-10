@@ -214,7 +214,7 @@ export function HomePage() {
 
                     <div style={{ marginBlockStart: 'auto', paddingBlockStart: '0.5rem' }}>
                       <Link
-                        to={`/venues/${venue.id}?date=${encodeURIComponent(selectedDate)}`}
+                        to={`/venues/${encodeURIComponent(venue.slug || String(venue.id))}?date=${encodeURIComponent(selectedDate)}`}
                         className="brutal-btn brutal-btn--primary"
                         style={{ inlineSize: '100%' }}
                       >

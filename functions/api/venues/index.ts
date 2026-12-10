@@ -5,6 +5,7 @@ import { OrdsError, ordsRequest } from '../../_lib/ords';
 
 interface RawOrdsVenueRow {
   id: number;
+  slug?: string;
   name: string;
   address: string;
   city: string;
@@ -26,6 +27,7 @@ interface RawOrdsVenueRow {
 function normalizeVenueRow(row: RawOrdsVenueRow): VenueSummary {
   return {
     id: Number(row.id),
+    slug: row.slug ?? String(row.id),
     name: row.name,
     address: row.address,
     city: row.city,

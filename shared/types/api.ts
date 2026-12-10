@@ -41,6 +41,7 @@ export interface MeResponse {
 
 export interface VenueSummary {
   id: number;
+  slug: string;
   name: string;
   address: string;
   city: string;
@@ -64,6 +65,7 @@ export interface CourtItem {
 
 export interface VenueDetail {
   id: number;
+  slug: string;
   name: string;
   address: string;
   city: string;

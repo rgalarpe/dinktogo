@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 const MOCK_VENUES = [
   {
     id: 1,
+    slug: 'limketkai-pickleball-center',
     name: 'Limketkai Pickleball Center',
     address: 'Limketkai Center, Lapasan, Cagayan de Oro',
     city: 'Cagayan de Oro',
@@ -16,6 +17,7 @@ const MOCK_VENUES = [
   },
   {
     id: 2,
+    slug: 'bulua-pickleball-pavilion',
     name: 'Bulua Pickleball Pavilion',
     address: 'Zone 5, Bulua, Cagayan de Oro',
     city: 'Cagayan de Oro',
@@ -124,24 +126,22 @@ test.describe('DinkToGo E2E Smoke Suite', () => {
         body: JSON.stringify({ items: MOCK_VENUES }),
       }),
     );
-    await page.route('**/api/venues/1', (route) =>
+    await page.route('**/api/venues/limketkai-pickleball-center', (route) =>
       route.fulfill({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({
-          venue: {
-            ...MOCK_VENUES[0],
-            courts: [
-              {
-                id: 101,
-                code: 'CT-01',
-                name: 'Court 01',
-                surfaceType: 'INDOOR_AC',
-                hourlyRatePhp: 250,
-                status: 'ACTIVE',
-              },
-            ],
-          },
+          ...MOCK_VENUES[0],
+          courts: [
+            {
+              id: 101,
+              code: 'CT-01',
+              name: 'Court 01',
+              surfaceType: 'INDOOR_AC',
+              hourlyRatePhp: 250,
+              status: 'ACTIVE',
+            },
+          ],
         }),
       }),
     );
@@ -197,8 +197,8 @@ test.describe('DinkToGo E2E Smoke Suite', () => {
       });
     });
 
-    // Visit a future date so all operating hours are available
-    await page.goto('/venues/1?date=2099-01-15');
+    // Visit a future date using the human-readable venue slug
+    await page.goto('/venues/limketkai-pickleball-center?date=2099-01-15');
 
     const firstOpenSlot = page.locator('button.slot-btn[data-state="open"]').first();
     await expect(firstOpenSlot).toBeVisible();
