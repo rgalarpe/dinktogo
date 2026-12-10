@@ -88,7 +88,7 @@ export function HomePage() {
       <section className="page-header-block" aria-labelledby="hero-heading">
         <h1 id="hero-heading" className="page-title-xl">
           GRAB A PADDLE.<br />
-          CLAIM YOUR COURT!.
+          CLAIM YOUR COURT!
         </h1>
 
         <p className="page-subtitle">
