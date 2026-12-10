@@ -1,0 +1,97 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /* Restrict dark mode per user preference: always render Stitch light palette */
+    color-scheme: light only;
+
+    /* Tier 1 & 2: DinkToGo Neobrutalist Palette (Stitch 16757124647051766647) */
+    --color-court-chalk: #f5f4ee;
+    --color-optic-lime: #d4ff00;
+    --color-hardcourt-blue: #0057ff;
+    --color-clay-terracotta: #ff5a36;
+    --color-jet-black: #111111;
+
+    --color-primary: var(--color-optic-lime);
+    --color-on-primary: var(--color-jet-black);
+    --color-primary-tint: #faffe3;
+
+    --color-secondary: var(--color-hardcourt-blue);
+    --color-on-secondary: #ffffff;
+    --color-secondary-tint: #eff0ff;
+
+    --color-tertiary: var(--color-clay-terracotta);
+    --color-on-tertiary: var(--color-jet-black);
+    --color-tertiary-tint: #ffede9;
+
+    --color-surface: var(--color-court-chalk);
+    --color-on-surface: var(--color-jet-black);
+    --color-surface-card: #ffffff;
+    --color-on-surface-card: var(--color-jet-black);
+    --color-surface-muted: #e3e3dd;
+    --color-on-surface-muted: #30312d;
+    --color-surface-disabled: #f2f1eb;
+    --color-on-surface-disabled: #5e5f5a;
+
+    --color-outline: var(--color-jet-black);
+    --color-outline-subtle: #c7c7c1;
+    --color-success: #b0d500;
+    --color-on-success: var(--color-jet-black);
+    --color-danger: #c81e1e;
+    --color-on-danger: #ffffff;
+
+    /* Typography Families */
+    --font-headline: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Relative & Fluid Type Scale (max <= 2.5x min for WCAG 1.4.4 zoom) */
+    --text-headline-xl: clamp(2rem, 1.3rem + 3vw, 4rem);
+    --text-headline-lg: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+    --text-headline-md: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --text-headline-sm: 1.125rem;
+    --text-body-lg: 1.125rem;
+    --text-body-md: 0.9375rem;
+    --text-body-sm: 0.8125rem;
+    --text-label-lg: 0.9375rem;
+    --text-label-md: 0.8125rem;
+    --text-mono-lg: 1.125rem;
+    --text-mono-md: 0.8125rem;
+    --text-mono-sm: 0.6875rem;
+
+    /* Spacing Scale (relative where text-coupled) */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-section: 3rem;
+    --container-max: 80rem;
+
+    /* Shapes & Borders */
+    --border-width: 2px;
+    --radius-none: 0px;
+    --radius-sm: 2px;
+    --radius-default: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-full: 9999px;
+
+    /* Hard Offset Shadows (zero blur) */
+    --shadow-hard: 4px 4px 0px var(--color-outline);
+    --shadow-hard-sm: 2px 2px 0px var(--color-outline);
+    --shadow-slot: 3px 3px 0px var(--color-outline);
+    --shadow-pressed: 1px 1px 0px var(--color-outline);
+
+    /* Motion */
+    --motion-press-duration: 80ms;
+    --motion-press-easing: ease-out;
+    --motion-drawer-duration: 180ms;
+    --motion-drawer-easing: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Focus Ring */
+    --focus-ring-color: var(--color-secondary);
+    --focus-ring-width: 3px;
+    --focus-ring-offset: 2px;
+  }
+}

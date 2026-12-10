@@ -1,0 +1,247 @@
+@layer components {
+  .container {
+    inline-size: 100%;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+  }
+
+  @media (min-width: 48em) {
+    .container {
+      padding-inline: var(--space-lg);
+    }
+  }
+
+  .main-content {
+    flex: 1 0 auto;
+    padding-block: var(--space-xl) var(--space-section);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+  }
+
+  /* Neobrutalist Card */
+  .brutal-card {
+    background-color: var(--color-surface-card);
+    color: var(--color-on-surface-card);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-hard);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .brutal-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    border-block-end: var(--border-width) solid var(--color-outline);
+    padding-block-end: var(--space-sm);
+  }
+
+  /* Neobrutalist Buttons (minimum 44px touch target) */
+  .brutal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-lg);
+    padding-block: var(--space-sm);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-hard);
+    font-family: var(--font-body);
+    font-size: var(--text-label-lg);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: var(--color-surface-card);
+    color: var(--color-on-surface-card);
+    transition:
+      transform var(--motion-press-duration) var(--motion-press-easing),
+      box-shadow var(--motion-press-duration) var(--motion-press-easing),
+      background-color var(--motion-press-duration) var(--motion-press-easing);
+  }
+
+  .brutal-btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .brutal-btn--secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+  }
+
+  .brutal-btn--danger {
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+  }
+
+  .brutal-btn--sm {
+    min-block-size: 2rem;
+    padding-inline: 0.6rem;
+    padding-block: 0.3rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow-hard-sm);
+    white-space: nowrap;
+  }
+
+  .brutal-btn:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .brutal-btn:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px var(--color-outline);
+  }
+
+  .brutal-btn:disabled {
+    background-color: var(--color-surface-disabled);
+    color: var(--color-on-surface-disabled);
+    border-color: var(--color-outline-subtle);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Badges */
+  .brutal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+    padding-block: var(--space-xs);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-hard-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .brutal-badge--pill {
+    border-radius: var(--radius-full);
+    padding-inline: var(--space-md);
+  }
+
+  .brutal-badge--primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .brutal-badge--secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+  }
+
+  .brutal-badge--tertiary {
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+  }
+
+  .brutal-badge--muted {
+    background-color: var(--color-surface-muted);
+    color: var(--color-on-surface-muted);
+  }
+
+  .status-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Monospace Metrics */
+  .mono-metric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Site Footer */
+  .site-footer {
+    border-block-start: var(--border-width) solid var(--color-outline);
+    background-color: var(--color-surface-card);
+    padding-block: var(--space-lg);
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  /* Spinner */
+  .spinner {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 3px solid var(--color-outline-subtle);
+    border-block-start-color: var(--color-outline);
+    border-radius: var(--radius-full);
+    animation: spin 750ms linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* DB Waking Banner */
+  .db-waking-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-primary-tint);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  /* Placeholder Hero / Page Grid */
+  .page-header-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .page-title-xl {
+    font-size: var(--text-headline-xl);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .page-title-lg {
+    font-size: var(--text-headline-lg);
+    line-height: 1.1;
+  }
+
+  .page-subtitle {
+    font-size: var(--text-body-lg);
+    color: var(--color-on-surface-muted);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-lg);
+  }
+}

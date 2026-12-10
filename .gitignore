@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output & TypeScript cache
+dist/
+*.tsbuildinfo
+
+# Local secrets & environment files (including example templates)
+.dev.vars
+.dev.vars.*
+.dev.vars.example
+.env
+.env.*
+.env.example
+
+# Private database scripts, migrations & internal documentation
+db/
+docs/
+*.sql
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Testing & coverage artifacts
+playwright-report/
+blob-report/
+test-results/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp

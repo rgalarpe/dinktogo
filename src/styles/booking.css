@@ -1,0 +1,247 @@
+@layer components {
+  /* Native <dialog> following Modern Web Guidance `dialog`, `light-dismiss-a-dialog`, `prevent-page-scroll-under-modal-dialog` */
+  .brutal-dialog {
+    padding: 0;
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-hard);
+    background-color: var(--color-surface-card);
+    color: var(--color-on-surface-card);
+    inline-size: min(92dvw, 34rem);
+    max-block-size: min(88dvh, 44rem);
+    overflow: auto;
+  }
+
+  .brutal-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .brutal-dialog::backdrop {
+    background-color: rgb(17 17 17 / 0.55);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .brutal-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brutal-dialog-inner {
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .brutal-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    border-block-end: var(--border-width) solid var(--color-outline);
+    padding-block-end: var(--space-sm);
+  }
+
+  .brutal-dialog-title {
+    font-size: var(--text-headline-md);
+  }
+
+  .brutal-dialog-close {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    background-color: var(--color-surface-card);
+    box-shadow: var(--shadow-hard-sm);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .brutal-dialog-close:hover {
+    background-color: var(--color-primary);
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-md);
+    align-items: end;
+  }
+
+  /* Availability Matrix with horizontal scroll & scrollability affordance hints */
+  .matrix-scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    background-color: var(--color-surface-card);
+    box-shadow: var(--shadow-hard);
+    scroll-padding-inline: 2rem;
+  }
+
+  .matrix-table {
+    width: 100%;
+    min-inline-size: 42rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: var(--space-sm);
+    border-block-end: 1px solid var(--color-outline-subtle);
+    border-inline-end: 1px solid var(--color-outline-subtle);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .matrix-table thead th {
+    background-color: var(--color-surface);
+    border-block-end: var(--border-width) solid var(--color-outline);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    text-transform: uppercase;
+  }
+
+  .matrix-time-col {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    background-color: var(--color-surface);
+    border-inline-end: var(--border-width) solid var(--color-outline);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    text-align: start;
+  }
+
+  /* Slot buttons matching Stitch tokens */
+  .slot-btn {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-xs) var(--space-sm);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .slot-btn--available {
+    background-color: var(--color-surface-card);
+    color: var(--color-on-surface-card);
+    box-shadow: var(--shadow-slot);
+    transition:
+      transform var(--motion-press-duration) var(--motion-press-easing),
+      box-shadow var(--motion-press-duration) var(--motion-press-easing),
+      background-color var(--motion-press-duration) var(--motion-press-easing);
+  }
+
+  .slot-btn--available:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-pressed);
+    background-color: var(--color-primary);
+  }
+
+  .slot-btn--selected {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-pressed);
+  }
+
+  .slot-btn--pending {
+    background-color: var(--color-secondary-tint);
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    cursor: not-allowed;
+  }
+
+  .slot-btn--booked {
+    background-color: var(--color-surface-disabled);
+    color: var(--color-on-surface-disabled);
+    border-color: var(--color-outline-subtle);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      #e3e3dd,
+      #e3e3dd 4px,
+      #f2f1eb 4px,
+      #f2f1eb 10px
+    );
+    cursor: not-allowed;
+  }
+
+  .slot-btn--locked,
+  .slot-btn--maintenance {
+    background-color: var(--color-tertiary-tint);
+    color: var(--color-on-surface);
+    border-color: var(--color-tertiary);
+    cursor: not-allowed;
+  }
+
+  .slot-btn--past {
+    background-color: var(--color-surface-disabled);
+    color: var(--color-on-surface-disabled);
+    border-color: var(--color-outline-subtle);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  /* Legend row */
+  .slot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  /* Sticky checkout bar */
+  .checkout-bar {
+    position: sticky;
+    inset-block-end: var(--space-md);
+    z-index: 20;
+    background-color: var(--color-surface-card);
+    border: var(--border-width) solid var(--color-outline);
+    border-radius: var(--radius-default);
+    box-shadow: var(--shadow-hard);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  /* Payment coming soon disclaimer */
+  .payment-disclaimer {
+    padding: var(--space-md);
+    background-color: var(--color-secondary-tint);
+    border: var(--border-width) solid var(--color-secondary);
+    border-radius: var(--radius-default);
+    font-size: var(--text-body-sm);
+  }
+
+  /* Skeleton loader */
+  .skeleton-card {
+    min-block-size: 11rem;
+    background: linear-gradient(90deg, #eae9e2 25%, #f5f4ee 50%, #eae9e2 75%);
+    background-size: 200% 100%;
+    border: var(--border-width) solid var(--color-outline-subtle);
+    border-radius: var(--radius-default);
+  }
+}
