@@ -6,7 +6,7 @@ export type VenueStatus = 'PENDING' | 'ACTIVE' | 'PAUSED' | 'REJECTED';
 
 export type CourtStatus = 'ACTIVE' | 'LOCKED' | 'MAINTENANCE';
 
-export type CourtSurfaceType = 'INDOOR_AC' | 'OUTDOOR_COVERED' | 'ROOFTOP_HARDCOURT';
+export type CourtSurfaceType = 'INDOOR_AC' | 'OUTDOOR_COVERED' | 'OUTDOOR_OPEN_AIR';
 
 export type BookingStatus =
   'PENDING' | 'APPROVED' | 'DENIED' | 'CANCELLED' | 'EXPIRED' | 'COMPLETED' | 'NO_SHOW';

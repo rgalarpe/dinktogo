@@ -1464,7 +1464,7 @@ export function OwnerDashboardView({
                 >
                   <option value="INDOOR_AC">Indoor AC</option>
                   <option value="OUTDOOR_COVERED">Outdoor Covered</option>
-                  <option value="ROOFTOP_HARDCOURT">Outdoor (Open Air)</option>
+                  <option value="OUTDOOR_OPEN_AIR">Outdoor (Open Air)</option>
                 </select>
               </div>
 
@@ -1902,10 +1902,7 @@ export default function OwnerDashboardPage() {
     return (
       <section className="brutal-card" role="alert">
         <h1>Court Owner Access Only</h1>
-        <p>
-          Sign in with an approved Court Owner account (or one of the seeded demo owner emails on
-          the Sign-In page) to access the Court Owner Portal.
-        </p>
+        <p>Sign in with an approved Court Owner Google account to access the Court Owner Portal.</p>
         <div>
           <Link to="/signin" className="brutal-btn brutal-btn--primary">
             Go to Sign In

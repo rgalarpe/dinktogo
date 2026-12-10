@@ -19,7 +19,7 @@ export function formatSurfaceType(surfaceType: string): string {
       return 'Indoor AC';
     case 'OUTDOOR_COVERED':
       return 'Outdoor Covered';
-    case 'ROOFTOP_HARDCOURT':
+    case 'OUTDOOR_OPEN_AIR':
       return 'Outdoor (Open Air)';
     default:
       return surfaceType.replaceAll('_', ' ');

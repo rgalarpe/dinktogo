@@ -44,13 +44,13 @@ export const createCourtSchema = z.object({
     .max(20)
     .regex(/^[A-Za-z0-9-]+$/, 'Use letters, numbers, and hyphens (e.g. CT-05).'),
   name: z.string().trim().min(2).max(120),
-  surfaceType: z.enum(['INDOOR_AC', 'OUTDOOR_COVERED', 'ROOFTOP_HARDCOURT']),
+  surfaceType: z.enum(['INDOOR_AC', 'OUTDOOR_COVERED', 'OUTDOOR_OPEN_AIR']),
   hourlyRatePhp: z.coerce.number().int().min(50).max(50000),
 });
 
 export const updateCourtSchema = z.object({
   name: z.string().trim().min(2).max(120),
-  surfaceType: z.enum(['INDOOR_AC', 'OUTDOOR_COVERED', 'ROOFTOP_HARDCOURT']),
+  surfaceType: z.enum(['INDOOR_AC', 'OUTDOOR_COVERED', 'OUTDOOR_OPEN_AIR']),
   hourlyRatePhp: z.coerce.number().int().min(50).max(50000),
 });
 

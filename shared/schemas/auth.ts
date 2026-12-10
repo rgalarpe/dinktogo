@@ -40,10 +40,6 @@ export const googleCredentialSchema = z.object({
   nonce: z.string().min(8).max(128).optional(),
 });
 
-export const demoOwnerLoginSchema = z.object({
-  email: z.string().trim().email('Enter a valid seeded court owner email address.'),
-});
-
 const baseSignupFields = {
   fullName: z
     .string()
