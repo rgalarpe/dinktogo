@@ -1,4 +1,4 @@
-import { formatPhp } from '@shared/domain/metrics';
+import { formatPhp, formatSurfaceType } from '@shared/domain/metrics';
 import {
   areSlotsConsecutiveHours,
   buildCourtDaySlots,
@@ -371,7 +371,7 @@ export function VenueDetailPage() {
                     <div>{court.code}</div>
                     <div style={{ fontWeight: 500 }}>{formatPhp(court.hourlyRatePhp)}/HR</div>
                     <div style={{ fontSize: '0.65rem', color: 'var(--color-on-surface-muted)' }}>
-                      {court.surfaceType.replaceAll('_', ' ')}
+                      {formatSurfaceType(court.surfaceType)}
                     </div>
                   </th>
                 ))}

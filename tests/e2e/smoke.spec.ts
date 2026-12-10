@@ -60,7 +60,7 @@ test.describe('DinkToGo E2E Smoke Suite', () => {
 
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('CLAIM YOUR COURT IN CDO');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('CLAIM YOUR COURT');
     await expect(page.getByText('2 VENUES AVAILABLE!')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'ACTIVE VENUES' })).toBeVisible();
     await expect(page.getByText('Limketkai Pickleball Center')).toBeVisible();

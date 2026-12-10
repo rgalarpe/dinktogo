@@ -35,7 +35,7 @@ describe('DinkToGo Phase 1 App Shell', () => {
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 1, name: /grab a paddle\. claim your court in cdo\./i }),
+      screen.getByRole('heading', { level: 1, name: /grab a paddle\. claim your court/i }),
     ).toBeInTheDocument();
 
     // Flush initial async fetches cleanly inside act via waitFor

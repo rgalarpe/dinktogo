@@ -12,3 +12,16 @@ export function calculateUtilizationPercent(bookedHours: number, availableHours:
 export function formatPhp(amount: number): string {
   return `₱${Math.round(amount).toLocaleString('en-PH')}`;
 }
+
+export function formatSurfaceType(surfaceType: string): string {
+  switch (surfaceType) {
+    case 'INDOOR_AC':
+      return 'Indoor AC';
+    case 'OUTDOOR_COVERED':
+      return 'Outdoor Covered';
+    case 'ROOFTOP_HARDCOURT':
+      return 'Outdoor (Open Air)';
+    default:
+      return surfaceType.replaceAll('_', ' ');
+  }
+}

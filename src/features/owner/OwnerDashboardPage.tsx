@@ -1,4 +1,4 @@
-import { calculateUtilizationPercent, formatPhp } from '@shared/domain/metrics';
+import { calculateUtilizationPercent, formatPhp, formatSurfaceType } from '@shared/domain/metrics';
 import {
   formatCountdownUntil,
   formatManilaDateLabel,
@@ -1115,8 +1115,8 @@ export function OwnerDashboardView({
                       }}
                     >
                       <div className="mono-metric" style={{ fontSize: 'var(--text-mono-sm)' }}>
-                        <strong>{c.code}</strong> · {c.name} ({c.surfaceType.replaceAll('_', ' ')})
-                        · {formatPhp(c.hourlyRatePhp)}/HR
+                        <strong>{c.code}</strong> · {c.name} ({formatSurfaceType(c.surfaceType)}) ·{' '}
+                        {formatPhp(c.hourlyRatePhp)}/HR
                       </div>
                       <button
                         type="button"
@@ -1464,7 +1464,7 @@ export function OwnerDashboardView({
                 >
                   <option value="INDOOR_AC">Indoor AC</option>
                   <option value="OUTDOOR_COVERED">Outdoor Covered</option>
-                  <option value="ROOFTOP_HARDCOURT">Rooftop Hardcourt</option>
+                  <option value="ROOFTOP_HARDCOURT">Outdoor (Open Air)</option>
                 </select>
               </div>
 
